@@ -1,0 +1,22 @@
+[
+ {
+  "id": "feedback-0001",
+  "db_id": "shop",
+  "question": "Which customers paid with a credit card last month?",
+  "evidence": null,
+  "expected_feedback": "The database records orders and their amounts but not how they were paid, so no payment method can be selected.",
+  "system_feedback": "The orders table has no payment-method column, so the database cannot tell which orders were paid by card.",
+  "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT, vip INTEGER);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount REAL, placed TEXT);",
+  "dataset": "bird_dev"
+ },
+ {
+  "id": "feedback-0002",
+  "db_id": "shop",
+  "question": "What is the age of each VIP customer?",
+  "evidence": "VIP refers to vip = 1.",
+  "expected_feedback": "The customers table holds no age or birth date, so no customer's age can be given.",
+  "system_feedback": "The database has no customers table, so customers cannot be found.",
+  "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT, vip INTEGER);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount REAL, placed TEXT);",
+  "dataset": "bird_dev"
+ }
+]
